@@ -1,39 +1,29 @@
-# Chirpy Starter
+# Hanzla Hamid — Personal Research & Portfolio Site
 
-[![Gem Version](https://img.shields.io/gem/v/jekyll-theme-chirpy)][gem]&nbsp;
-[![GitHub license](https://img.shields.io/github/license/cotes2020/chirpy-starter.svg?color=blue)][mit]
+Static GitHub Pages website for [hanzla2006.github.io](https://hanzla2006.github.io).
 
-A minimal, ready-to-use template for creating a blog with the [**Chirpy**][chirpy] Jekyll theme. Get up and running in minutes with all critical files pre-configured.
+## Structure
 
-## Why This Starter Exists
+- `index.html` — Main single-page research & engineering portfolio
+- `styles.css` — Dark/light theme styles (`Space Grotesk`, `Inter`, `JetBrains Mono`)
+- `script.js` — Theme toggle, domain filters, and one-click BibTeX / email copy
+- `assets/Hanzla_Hamid_CV.pdf` — Curriculum Vitae PDF
+- `.github/workflows/pages-deploy.yml` — Static GitHub Actions deployment workflow
+- `.nojekyll` — Allows branch-based or Actions-based static deployment without Jekyll
+- `404.html`, `robots.txt`, `sitemap.xml` — Static error page and SEO metadata
 
-When installing Chirpy through [RubyGems.org][gem], Jekyll can only read a subset of theme files (`_data`, `_layouts`, `_includes`, `_sass`, `assets`) and limited `_config.yml` options from the gem. As a result, users cannot enjoy the full out-of-the-box experience that Chirpy offers.
+## Local Preview
 
-To unlock all features, the following files must be present in your Jekyll site:
-
-```shell
-.
-├── _config.yml
-├── _plugins
-├── _tabs
-└── index.html
+```bash
+python -m http.server 8000
 ```
 
-This starter bundles those files from the latest **Chirpy** release along with a [CD][CD] workflow, so you can start writing immediately.
+Then open `http://localhost:8000`.
 
-## Usage
+## Deploying Updates
 
-Check out the [theme's docs](https://github.com/cotes2020/jekyll-theme-chirpy/wiki).
+```bash
+git push origin main
+```
 
-## Contributing
-
-This repository is automatically updated with new releases from the theme repository. If you encounter any issues or want to contribute to its improvement, please visit the [theme repository][chirpy] to provide feedback.
-
-## License
-
-This work is published under [MIT][mit] License.
-
-[gem]: https://rubygems.org/gems/jekyll-theme-chirpy
-[chirpy]: https://github.com/cotes2020/jekyll-theme-chirpy/
-[CD]: https://en.wikipedia.org/wiki/Continuous_deployment
-[mit]: https://github.com/cotes2020/chirpy-starter/blob/master/LICENSE
+GitHub Actions automatically deploys the updated static files to `https://hanzla2006.github.io`. (The previous Chirpy starter template was preserved locally on the `archive-chirpy` branch.)

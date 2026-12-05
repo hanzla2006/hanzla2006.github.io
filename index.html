@@ -1,4 +1,578 @@
----
-layout: home
-# Index page
----
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hanzla Hamid — Systems &amp; Software Security Researcher</title>
+  <meta name="description" content="Hanzla Hamid — B.S. Computer Science (USM '27), Systems & Software Security Researcher focusing on coverage-guided fuzzing, vulnerability discovery, program analysis, and automated patching." />
+  <meta name="author" content="Hanzla Hamid" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Hanzla Hamid — Systems &amp; Software Security Researcher" />
+  <meta property="og:description" content="Automated vulnerability discovery, coverage-guided fuzzing (AFL++/libFuzzer), Windows internals, and applied security research." />
+  <meta property="og:url" content="https://hanzla2006.github.io/" />
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/187085748?v=4" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1118'/%3E%3Cpath d='M18 18v28M46 18v28M18 32h28' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Hanzla Hamid home">
+        <span class="brand-Prompt" aria-hidden="true">&gt;_</span>
+        <span class="brand-name">hanzla<span class="accent">.sec</span></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-sm btn-ghost" href="assets/Hanzla_Hamid_CV.pdf" target="_blank" rel="noopener noreferrer">
+          CV (PDF)
+        </a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light/dark mode">
+          <span class="theme-icon-dark" aria-hidden="true">&#9788;</span>
+          <span class="theme-icon-light" aria-hidden="true">&#9790;</span>
+        </button>
+        <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>USM CS &rsquo;27 (GPA 3.91) &middot; Applying CS PhD Fall 2027</span>
+          </div>
+
+          <h1>Hanzla Hamid</h1>
+          <p class="hero-subtitle">
+            Systems &amp; Software Security Researcher
+          </p>
+          <p class="hero-lead">
+            I focus on <strong>automated vulnerability discovery</strong>, <strong>coverage-guided fuzzing</strong>, <strong>program analysis</strong>, and <strong>automated patching</strong> &mdash; finding and fixing memory-safety flaws in widely deployed systems software, from embedded C parsers to Windows OS internals.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#research">Explore Research</a>
+            <a class="btn btn-secondary" href="assets/Hanzla_Hamid_CV.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
+            <a class="btn btn-ghost" href="https://github.com/hanzla2006" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/hanzla-hamid" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+
+          <div class="hero-meta">
+            <span><strong>Lab:</strong> Cyber Innovations Lab (Dr. Nick Rahimi)</span>
+            <span><strong>Cert:</strong> CompTIA CySA+ (CS0-003)</span>
+            <span><strong>Minors:</strong> InfoSec &amp; Mathematics</span>
+          </div>
+        </div>
+
+        <aside class="telemetry-card" aria-label="Current research highlights">
+          <div class="telemetry-header">
+            <span class="mono-label">RESEARCH TELEMETRY</span>
+            <span class="badge badge-emerald">ACTIVE</span>
+          </div>
+
+          <div class="telemetry-block">
+            <div class="telemetry-row">
+              <span class="k">Latest Finding</span>
+              <span class="v mono">CWE-125 / CWE-704</span>
+            </div>
+            <p class="telemetry-desc">
+              Heap out-of-bounds read in <code>jimsch/cn-cbor</code> (vendored in Google Pigweed) via <code>ntoh32p</code> LP64 pointer cast.
+            </p>
+            <div class="telemetry-tags">
+              <span class="tag">AFL++ (21M+ execs)</span>
+              <span class="tag">ASan + UBSan</span>
+              <span class="tag">Issue #24</span>
+              <span class="tag">CVE Pending</span>
+            </div>
+          </div>
+
+          <div class="telemetry-divider"></div>
+
+          <div class="telemetry-block">
+            <div class="telemetry-row">
+              <span class="k">Active Campaign</span>
+              <span class="v mono">Exiv2 (C++)</span>
+            </div>
+            <p class="telemetry-desc">
+              Coverage-guided fuzzing targeting memory-safety vulnerabilities in image-metadata parsing.
+            </p>
+          </div>
+
+          <div class="telemetry-divider"></div>
+
+          <div class="telemetry-block">
+            <div class="telemetry-row">
+              <span class="k">Publications</span>
+              <span class="v mono">2 Papers</span>
+            </div>
+            <p class="telemetry-desc">
+              SEDE 2025 (Springer) &amp; arXiv:2611.14897 (2026) on adversarial ML and social-engineering detection.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESEARCH & PROJECTS -->
+    <section id="research" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="mono-eyebrow">01 / VULNERABILITY &amp; SYSTEMS WORK</span>
+            <h2>Research &amp; Engineering Projects</h2>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by domain">
+            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter-btn" data-filter="fuzzing" role="tab" aria-selected="false">Fuzzing &amp; Memory Safety</button>
+            <button class="filter-btn" data-filter="internals" role="tab" aria-selected="false">Windows Internals</button>
+            <button class="filter-btn" data-filter="ml" role="tab" aria-selected="false">ML &amp; MLOps</button>
+            <button class="filter-btn" data-filter="infra" role="tab" aria-selected="false">Cloud &amp; Embedded</button>
+          </div>
+        </div>
+
+        <!-- Flagship Featured Card -->
+        <article class="featured-card project-item" data-category="fuzzing">
+          <div class="featured-top">
+            <div class="card-badges">
+              <span class="badge badge-cyan">FLAGSHIP RESEARCH</span>
+              <span class="badge badge-emerald">CWE-125 &middot; EST. CVSS 5.3</span>
+              <span class="badge">OCT 2026 &ndash; PRESENT</span>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/hanzla2006/cn-cbor-fuzzing" target="_blank" rel="noopener noreferrer">Repository &rarr;</a>
+              <a href="https://github.com/jimsch/cn-cbor/issues/24" target="_blank" rel="noopener noreferrer">Upstream Issue #24 &rarr;</a>
+            </div>
+          </div>
+
+          <h3>cn-cbor Coverage-Guided Fuzzing &amp; Patching</h3>
+          <p class="card-summary">
+            Fuzzed <code>jimsch/cn-cbor</code> (an embedded CBOR parser vendored into Google Pigweed and <code>COSE-C</code>) using AFL++ in persistent mode and libFuzzer under AddressSanitizer and UndefinedBehaviorSanitizer. Built both a decode-only harness and a decode/re-encode round-trip differential harness, executing <strong>21M+ runs</strong> on ARM64 Oracle Cloud.
+          </p>
+
+          <div class="featured-split">
+            <div class="bullet-box">
+              <h4>Key Contributions</h4>
+              <ul>
+                <li>Discovered a 4-byte heap out-of-bounds read (<strong>CWE-125 / CWE-704</strong>) in <code>ntoh32p</code> triggered on LP64 platforms by the 5-byte payload <code>1a 00 01 02 03</code>.</li>
+                <li>Filed upstream disclosure (<a href="https://github.com/jimsch/cn-cbor/issues/24" target="_blank" rel="noopener noreferrer">jimsch/cn-cbor#24</a>), submitted a MITRE CNA-LR CVE request, and authored a verified patch.</li>
+                <li>Running a follow-on fuzzing campaign against <strong>Exiv2</strong>, a widely deployed C++ image-metadata library.</li>
+              </ul>
+            </div>
+
+            <div class="code-box">
+              <div class="code-head">
+                <span>Root Cause &amp; Reproducer</span>
+                <span class="mono">cn-cbor.c:219 (LP64)</span>
+              </div>
+              <pre><code>// 5-byte CBOR input: 1a 00 01 02 03
+// ntoh32p casts 4-byte field ptr to (unsigned long *)
+// On LP64 (8-byte unsigned long), reads 4 bytes past bounds.
+
+./fuzz_cbor_decode findings/crash-oob-read-ai4.cbor
+# ==ERROR: AddressSanitizer: heap-buffer-overflow (READ of size 8)</code></pre>
+            </div>
+          </div>
+
+          <div class="tech-row">
+            <span class="tag">C</span>
+            <span class="tag">AFL++</span>
+            <span class="tag">libFuzzer</span>
+            <span class="tag">ASan / UBSan</span>
+            <span class="tag">ARM64 &amp; x86-64</span>
+            <span class="tag">Patch Authoring</span>
+          </div>
+        </article>
+
+        <!-- Project Grid -->
+        <div class="projects-grid">
+          <article class="card project-item" data-category="internals">
+            <div class="card-top">
+              <span class="badge badge-purple">WINDOWS INTERNALS</span>
+              <span class="mono-date">SEP 2026</span>
+            </div>
+            <h3>Indirect Syscalls &amp; Tartarus Gate</h3>
+            <p>
+              Part 2 of Windows user-to-kernel boundary research. Parses <code>PEB</code>/<code>TEB</code> and <code>ntdll.dll</code> export tables via <code>djb2</code> hashing, resolves SSNs from clean neighboring stubs when inline hooks (<code>0xE9</code>) are present, and redirects execution to legitimate <code>syscall</code> instructions inside <code>ntdll.dll</code>.
+            </p>
+            <div class="tech-row">
+              <span class="tag">C</span>
+              <span class="tag">x64 MASM</span>
+              <span class="tag">PEB/EAT Parsing</span>
+              <span class="tag">Tartarus Gate</span>
+            </div>
+            <div class="card-footer">
+              <a href="https://github.com/hanzla2006/Process-Injection-with-Indirect-Syscalls-and-Tartarus-Gate" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card project-item" data-category="internals">
+            <div class="card-top">
+              <span class="badge badge-purple">WINDOWS INTERNALS</span>
+              <span class="mono-date">SEP 2026</span>
+            </div>
+            <h3>Direct Syscalls Process Injection</h3>
+            <p>
+              Implemented custom x64 assembly stubs for Native API transitions (<code>NtOpenProcess</code>, <code>NtAllocateVirtualMemory</code>, <code>NtWriteVirtualMemory</code>, <code>NtCreateThreadEx</code>) to study user-mode hooking and why out-of-module <code>syscall</code> origins trigger kernel/ETW call-stack telemetry.
+            </p>
+            <div class="tech-row">
+              <span class="tag">C</span>
+              <span class="tag">x64 Assembly</span>
+              <span class="tag">Native API</span>
+              <span class="tag">Telemetry Analysis</span>
+            </div>
+            <div class="card-footer">
+              <a href="https://github.com/hanzla2006/Process-Injection-with-Direct-Syscalls" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card project-item" data-category="infra">
+            <div class="card-top">
+              <span class="badge badge-amber">AUTOMOTIVE SECURITY</span>
+              <span class="mono-date">OCT 2026</span>
+            </div>
+            <h3>Automotive CAN Bus Security Lab</h3>
+            <p>
+              Simulated Controller Area Network traffic analysis and frame injection using Linux SocketCAN (<code>vcan0</code>), <code>can-utils</code>, and ICSim. Isolated CAN ID <code>0x188</code> turn-signal payloads via Python capture diffing and validated findings against simulator source code.
+            </p>
+            <div class="tech-row">
+              <span class="tag">Python</span>
+              <span class="tag">SocketCAN</span>
+              <span class="tag">ICSim</span>
+              <span class="tag">Protocol Analysis</span>
+            </div>
+            <div class="card-footer">
+              <a href="https://github.com/hanzla2006/automotive-can-security-lab" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card project-item" data-category="infra">
+            <div class="card-top">
+              <span class="badge badge-amber">THREAT TELEMETRY</span>
+              <span class="mono-date">SEP 2026</span>
+            </div>
+            <h3>Cloud Honeypot &amp; Threat Analysis</h3>
+            <p>
+              Deployed an internet-facing honeypot on Oracle Cloud Infrastructure backed by an Elastic Stack ingestion pipeline, capturing and indexing <strong>15,000+ intrusion events</strong> to analyze credential-stuffing and attacker access patterns.
+            </p>
+            <div class="tech-row">
+              <span class="tag">Oracle Cloud</span>
+              <span class="tag">Elastic Stack</span>
+              <span class="tag">Threat Hunting</span>
+            </div>
+            <div class="card-footer">
+              <span class="muted-note">Infrastructure &amp; Telemetry Case Study</span>
+            </div>
+          </article>
+
+          <article class="card project-item" data-category="ml">
+            <div class="card-top">
+              <span class="badge badge-emerald">MLOPS LEAD</span>
+              <span class="mono-date">AUG 2026 &ndash; PRESENT</span>
+            </div>
+            <h3>RoadWatch &mdash; Computer Vision MLOps</h3>
+            <p>
+              Led the machine learning and deployment workstream for a real-time road-hazard detection system at AI Innovation Hub. Built and served PyTorch vision models via FastAPI, containerized with Docker, and automated CI/CD via GitHub Actions.
+            </p>
+            <div class="tech-row">
+              <span class="tag">PyTorch</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">Docker</span>
+              <span class="tag">GitHub Actions</span>
+            </div>
+            <div class="card-footer">
+              <span class="muted-note">AI Innovation Hub</span>
+            </div>
+          </article>
+
+          <article class="card project-item" data-category="infra">
+            <div class="card-top">
+              <span class="badge">CLOUD TOOLING</span>
+              <span class="mono-date">OCT 2026</span>
+            </div>
+            <h3>OCI Bastion Tunnel Automation</h3>
+            <p>
+              PowerShell CLI tool automating Oracle Cloud Infrastructure Bastion port-forwarding sessions, active-state polling, per-target SSH host-key aliasing (<code>StrictHostKeyChecking</code>), and automatic session cleanup on exit.
+            </p>
+            <div class="tech-row">
+              <span class="tag">PowerShell</span>
+              <span class="tag">OCI CLI</span>
+              <span class="tag">OpenSSH</span>
+              <span class="tag">MIT License</span>
+            </div>
+            <div class="card-footer">
+              <a href="https://github.com/hanzla2006/OCI-Bastion-Script" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section id="publications" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="mono-eyebrow">02 / PEER-REVIEWED &amp; PREPRINTS</span>
+            <h2>Publications</h2>
+          </div>
+        </div>
+
+        <div class="pub-list">
+          <article class="pub-card">
+            <div class="pub-meta">
+              <span class="badge badge-cyan">SPRINGER SEDE 2025</span>
+              <span class="mono-date">DOI: 10.1007/978-3-032-08649-5_18</span>
+            </div>
+            <h3>Adversarial Machine Learning for Robust Password Strength Estimation</h3>
+            <p class="pub-authors">
+              P. Jha, <strong>H. Hamid</strong>, O. Olukola, S. Dahal, and N. Rahimi
+            </p>
+            <p class="pub-venue">
+              <em>Proceedings of the International Conference on Software Engineering, Databases and Expert Systems (SEDE)</em>, Springer, 2025.
+            </p>
+            <div class="pub-actions">
+              <a class="btn btn-sm btn-secondary" href="https://doi.org/10.1007/978-3-032-08649-5_18" target="_blank" rel="noopener noreferrer">Read Paper (DOI)</a>
+              <a class="btn btn-sm btn-ghost" href="https://github.com/hanzla2006/Adversarial-ML-Password-Classification" target="_blank" rel="noopener noreferrer">Code Repo</a>
+              <button class="btn btn-sm btn-ghost copy-bib-btn" type="button" data-bib="sede2025">Copy BibTeX</button>
+            </div>
+          </article>
+
+          <article class="pub-card">
+            <div class="pub-meta">
+              <span class="badge badge-emerald">ARXIV 2026 &middot; FIRST AUTHOR</span>
+              <span class="mono-date">arXiv:2611.14897</span>
+            </div>
+            <h3>Social Engineering Attack Detection in Corporate Communications</h3>
+            <p class="pub-authors">
+              <strong>H. Hamid</strong>, P. Jha, and N. Rahimi
+            </p>
+            <p class="pub-venue">
+              <em>arXiv preprint arXiv:2611.14897</em>, 2026.
+            </p>
+            <div class="pub-actions">
+              <a class="btn btn-sm btn-secondary" href="https://arxiv.org/abs/2611.14897" target="_blank" rel="noopener noreferrer">Read Preprint (arXiv)</a>
+              <button class="btn btn-sm btn-ghost copy-bib-btn" type="button" data-bib="arxiv2026">Copy BibTeX</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & EDUCATION -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="mono-eyebrow">03 / BACKGROUND</span>
+            <h2>Experience &amp; Education</h2>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="timeline-col">
+            <h3 class="col-title">Research &amp; Industry Experience</h3>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-head">
+                  <h4>Research Assistant &mdash; Cyber Innovations Lab</h4>
+                  <span class="mono-date">Aug 2024 &ndash; Present</span>
+                </div>
+                <p class="timeline-org">The University of Southern Mississippi &middot; Advisor: Dr. Nick Rahimi</p>
+                <p>Contributed to two security ML research papers (SEDE 2025 &amp; arXiv 2026) spanning dataset construction, adversarial robustness evaluation, and peer-reviewed writing.</p>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-head">
+                  <h4>Machine Learning / MLOps Lead &mdash; RoadWatch</h4>
+                  <span class="mono-date">Aug 2026 &ndash; Present</span>
+                </div>
+                <p class="timeline-org">AI Innovation Hub</p>
+                <p>Led the ML and deployment workstream for computer-vision road-hazard detection; served PyTorch models via FastAPI, Docker, and GitHub Actions.</p>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-head">
+                  <h4>IT Intern</h4>
+                  <span class="mono-date">Jun &ndash; Jul 2026</span>
+                </div>
+                <p class="timeline-org">Qatar General Electricity &amp; Water Corporation (KAHRAMAA)</p>
+                <p>Rotated across network engineering, enterprise systems, software development, and risk-management &amp; cybersecurity teams at Qatar&rsquo;s national utility.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="edu-col">
+            <h3 class="col-title">Education &amp; Credentials</h3>
+
+            <div class="edu-card">
+              <div class="timeline-head">
+                <h4>The University of Southern Mississippi</h4>
+                <span class="mono-date">Expected May 2027</span>
+              </div>
+              <p class="edu-degree">B.S. in Computer Science &middot; <strong>GPA 3.91 / 4.00</strong></p>
+              <ul class="clean-list">
+                <li><strong>Minors:</strong> Information Security, Mathematics</li>
+                <li><strong>Honors:</strong> President&rsquo;s List (Spring 2025, Fall 2025); Dean&rsquo;s List (Fall 2024, Spring 2026)</li>
+                <li><strong>Location:</strong> Hattiesburg, MS</li>
+              </ul>
+            </div>
+
+            <div class="edu-card">
+              <h4>Certifications &amp; Security Training</h4>
+              <ul class="clean-list">
+                <li><strong>CompTIA CySA+ (CS0-003)</strong> &mdash; Certified Oct 2025</li>
+                <li><strong>Hack The Box Academy</strong> &mdash; Offensive security &amp; penetration-testing coursework</li>
+              </ul>
+            </div>
+
+            <div class="edu-card">
+              <h4>Relevant Coursework</h4>
+              <div class="course-pills">
+                <span>Secure Software Development</span>
+                <span>Web Application Security</span>
+                <span>Operating Systems</span>
+                <span>Computer Systems</span>
+                <span>Programming Languages</span>
+                <span>Algorithms</span>
+                <span>Information Assurance</span>
+                <span>ML for Cybersecurity</span>
+                <span>Database Management Systems</span>
+                <span>Cyber Law &amp; Ethics</span>
+                <span>Linear Algebra</span>
+                <span>Mathematical Statistics</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="mono-eyebrow">04 / TOOLKIT</span>
+            <h2>Technical Skills</h2>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Languages</h3>
+            <div class="tech-row">
+              <span class="tag">C</span>
+              <span class="tag">C++</span>
+              <span class="tag">Python</span>
+              <span class="tag">x64 Assembly (MASM)</span>
+              <span class="tag">Bash</span>
+              <span class="tag">SQL</span>
+              <span class="tag">PowerShell</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Security &amp; Analysis</h3>
+            <div class="tech-row">
+              <span class="tag">AFL++</span>
+              <span class="tag">libFuzzer</span>
+              <span class="tag">AddressSanitizer</span>
+              <span class="tag">UBSan</span>
+              <span class="tag">Ghidra</span>
+              <span class="tag">GDB</span>
+              <span class="tag">Binary Analysis</span>
+              <span class="tag">Memory-Safety Debugging</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Systems &amp; Tooling</h3>
+            <div class="tech-row">
+              <span class="tag">Linux</span>
+              <span class="tag">Windows Internals</span>
+              <span class="tag">Git</span>
+              <span class="tag">Docker</span>
+              <span class="tag">GitHub Actions</span>
+              <span class="tag">Elastic Stack</span>
+              <span class="tag">Oracle Cloud (OCI)</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Machine Learning</h3>
+            <div class="tech-row">
+              <span class="tag">PyTorch</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">Adversarial ML</span>
+              <span class="tag">Model Evaluation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <span class="mono-eyebrow">05 / COLLABORATE</span>
+            <h2>Get in Touch</h2>
+            <p class="contact-desc">
+              Applying to CS PhD programs for <strong>Fall 2027</strong>. If you work on fuzzing, program analysis, automated patching, or systems/browser security, I&rsquo;d love to connect.
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:Hanzla.Hamid@usm.edu">Hanzla.Hamid@usm.edu</a>
+            <button id="copy-email-btn" class="btn btn-secondary" type="button">Copy Email</button>
+            <a class="btn btn-ghost" href="https://github.com/hanzla2006" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/hanzla-hamid" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Hanzla Hamid &middot; Built for GitHub Pages</p>
+      <div class="footer-links">
+        <a href="https://github.com/hanzla2006/hanzla2006.github.io" target="_blank" rel="noopener noreferrer">Source</a>
+        <a href="https://doi.org/10.1007/978-3-032-08649-5_18" target="_blank" rel="noopener noreferrer">SEDE &rsquo;25</a>
+        <a href="https://arxiv.org/abs/2611.14897" target="_blank" rel="noopener noreferrer">arXiv:2611.14897</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
