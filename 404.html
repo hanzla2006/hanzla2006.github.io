@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>404 — Page Not Found | Hanzla Hamid</title>
   <link rel="stylesheet" href="/styles.css" />
+  <script>
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "light" || savedTheme === "dark") {
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    }
+  </script>
 </head>
 <body>
   <main class="section" style="min-height: 100vh; display: grid; place-items: center;">

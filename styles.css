@@ -7,8 +7,8 @@
   --border-strong: rgba(56, 189, 248, 0.35);
 
   --text: #e6edf3;
-  --text-muted: #9aa7b8;
-  --text-dim: #738296;
+  --text-muted: #9fb0c4;
+  --text-dim: #8d9db2;
 
   --accent: #38bdf8;
   --accent-soft: rgba(56, 189, 248, 0.12);
@@ -38,7 +38,7 @@ html[data-theme="light"] {
 
   --text: #0f172a;
   --text-muted: #475569;
-  --text-dim: #64748b;
+  --text-dim: #526277;
 
   --accent: #0284c7;
   --accent-soft: rgba(2, 132, 199, 0.1);
@@ -149,8 +149,14 @@ code {
   text-decoration: none;
 }
 
-.brand-Prompt {
+.brand-prompt {
   color: var(--emerald);
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
 }
 
 .accent {
@@ -170,9 +176,14 @@ code {
   transition: color 0.15s ease;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.active {
   color: var(--text);
   text-decoration: none;
+}
+
+.nav-links a.active {
+  color: var(--accent);
 }
 
 .nav-actions {
@@ -211,6 +222,18 @@ html[data-theme="light"] .theme-icon-dark {
 
 .mobile-only {
   display: none;
+}
+
+#menu-toggle .menu-icon-close {
+  display: none;
+}
+
+#menu-toggle[aria-expanded="true"] .menu-icon-open {
+  display: none;
+}
+
+#menu-toggle[aria-expanded="true"] .menu-icon-close {
+  display: block;
 }
 
 /* Buttons */
@@ -452,6 +475,13 @@ h1, h2, h3, h4 {
 .section-head h2 {
   font-size: clamp(1.55rem, 2.6vw, 2.05rem);
   letter-spacing: -0.02em;
+}
+
+.filter-status {
+  margin: 6px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-dim);
 }
 
 /* Filter Bar */
@@ -1004,5 +1034,64 @@ html[data-theme="light"] .code-box {
 
   .hero {
     padding: 46px 0 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  :root,
+  html[data-theme="dark"],
+  html[data-theme="light"] {
+    --bg: #ffffff;
+    --bg-alt: #ffffff;
+    --surface: #ffffff;
+    --surface-hover: #ffffff;
+    --border: #cbd5e1;
+    --border-strong: #94a3b8;
+    --text: #0f172a;
+    --text-muted: #334155;
+    --text-dim: #475569;
+    --accent: #0369a1;
+    --shadow: none;
+  }
+
+  .site-header,
+  .filter-bar,
+  .filter-status,
+  .toast,
+  .pub-actions button,
+  #copy-email-btn {
+    display: none !important;
+  }
+
+  .section,
+  .hero {
+    padding: 20px 0;
+    background: #ffffff !important;
+  }
+
+  .card,
+  .featured-card,
+  .pub-card,
+  .edu-card,
+  .skill-card,
+  .telemetry-card {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+
+  .project-item.hidden {
+    display: block !important;
   }
 }
